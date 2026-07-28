@@ -2,6 +2,8 @@
   <div class="min-h-screen">
     <!-- Preloader -->
     <AppLoader />
+    <!-- Terminal Overlay -->
+    <AppTerminal />
     <!-- Custom Cursor -->
     <AppCursor />
     <!-- Scroll Progress Bar -->

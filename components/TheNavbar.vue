@@ -100,6 +100,18 @@
           </Transition>
         </button>
 
+        <!-- Terminal Toggle -->
+        <button
+          class="theme-toggle relative overflow-visible"
+          aria-label="Open Terminal"
+          title="Open interactive terminal"
+          @click="toggleTerminal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </button>
+
         <!-- GitHub CTA -->
         <a
           href="https://github.com/naybala"
@@ -220,6 +232,7 @@ const navItems = [
 const sectionIds = navItems.map((i) => i.id);
 const { activeSection } = useActiveSection(sectionIds);
 const { isDark, toggleTheme } = useTheme();
+const { toggleTerminal } = useTerminal();
 
 const scrolled = ref(false);
 const mobileOpen = ref(false);
