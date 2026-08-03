@@ -71,7 +71,7 @@ html.dark {
 
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--color-bg); }
-  ::-webkit-scrollbar-thumb { background: #00E5FF; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -134,12 +134,12 @@ html.scroll-locked body {
   .btn-primary {
     @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold
            transition-all duration-300 hover:-translate-y-0.5 cursor-pointer;
-    background: #00E5FF;
+    background: var(--color-primary);
     color: #050816;
-    box-shadow: 0 0 0 rgba(0, 229, 255, 0);
+    box-shadow: 0 0 0 transparent;
   }
   .btn-primary:hover {
-    box-shadow: 0 0 30px rgba(0, 229, 255, 0.35);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 35%, transparent);
   }
 
   .btn-outline {
@@ -149,21 +149,21 @@ html.scroll-locked body {
     border: 1px solid var(--color-border);
   }
   .btn-outline:hover {
-    border-color: rgba(0, 229, 255, 0.5);
-    background: rgba(0, 229, 255, 0.08);
+    border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
   }
 
   /* Tech badge — theme-aware */
   .tech-badge {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold font-mono
            transition-all duration-200 cursor-default;
-    background: rgba(0, 229, 255, 0.05);
+    background: color-mix(in srgb, var(--color-primary) 5%, transparent);
     border: 1px solid var(--color-border);
     color: var(--color-text-muted);
   }
   .tech-badge:hover {
-    border-color: rgba(0, 229, 255, 0.4);
-    color: #00E5FF;
+    border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    color: var(--color-primary);
   }
 
   .gradient-text {
@@ -183,7 +183,7 @@ html.scroll-locked body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #00E5FF;
+  color: var(--color-primary);
   font-family: 'JetBrains Mono', monospace;
   font-size: 14px;
   font-weight: bold;
@@ -197,14 +197,14 @@ html.scroll-locked body {
 
 html:not(.dark) .cursor {
   mix-blend-mode: normal;
-  color: #0891b2;
+  color: var(--color-secondary);
 }
 
 .cursor-follower {
   position: fixed;
   width: 48px;
   height: 48px;
-  border: 1.5px solid rgba(0, 229, 255, 0.5);
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 50%, transparent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
@@ -215,13 +215,13 @@ html:not(.dark) .cursor {
 
 .cursor.is-hovering {
   transform: translate(var(--x, -100px), var(--y, -100px)) scale(1.5);
-  color: #00E5FF;
+  color: var(--color-primary);
 }
 
 .cursor-follower.is-hovering {
   width: 64px;
   height: 64px;
-  border-color: rgba(0, 229, 255, 0.3);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
 }
 
 /* ── Scroll Progress ── */
@@ -230,7 +230,7 @@ html:not(.dark) .cursor {
   top: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, #00E5FF, #6366F1, #22C55E);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
   z-index: 9999;
   transform-origin: left;
   will-change: width;

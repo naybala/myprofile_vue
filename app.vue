@@ -29,6 +29,10 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted } from 'vue'
 // useDark from useTheme sets the `dark` class on <html> automatically
 useTheme()
+// Restore saved accent color theme
+const { initTheme } = useAccentColor()
+onMounted(() => initTheme())
 </script>

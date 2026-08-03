@@ -112,6 +112,9 @@
           </svg>
         </button>
 
+        <!-- Accent Theme Picker -->
+        <AppThemePicker />
+
         <!-- GitHub CTA -->
         <a
           href="https://github.com/naybala"
