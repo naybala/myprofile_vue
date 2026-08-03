@@ -204,17 +204,63 @@
           class="reveal-right flex items-center justify-center lg:justify-end order-1 lg:order-2"
         >
           <div class="relative">
-            <!-- Outer rings -->
+            <!-- Outer ring — rotates ANTI-clockwise -->
             <div
-              class="absolute -inset-6 rounded-full border border-primary/10"
-              style="animation: spin-slow 30s linear infinite"
+              class="absolute -inset-8 rounded-full pointer-events-none"
+              style="animation: ring-ccw 25s linear infinite;"
               aria-hidden="true"
-            />
+            >
+              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                <!-- Base dashed ring -->
+                <circle
+                  cx="50" cy="50" r="48"
+                  stroke="var(--color-primary)"
+                  stroke-width="0.4"
+                  stroke-dasharray="3 4"
+                  stroke-opacity="0.25"
+                />
+                <!-- Glowing arc segment -->
+                <circle
+                  cx="50" cy="50" r="48"
+                  stroke="var(--color-primary)"
+                  stroke-width="1.2"
+                  stroke-dasharray="18 82"
+                  stroke-dashoffset="0"
+                  stroke-linecap="round"
+                  stroke-opacity="0.9"
+                  style="filter: drop-shadow(0 0 4px var(--color-primary));"
+                />
+              </svg>
+            </div>
+
+            <!-- Inner ring — rotates CLOCKWISE -->
             <div
-              class="absolute -inset-3 rounded-full border border-dashed border-primary/20"
-              style="animation: spin-slow 20s linear infinite reverse"
+              class="absolute -inset-4 rounded-full pointer-events-none"
+              style="animation: ring-cw 18s linear infinite;"
               aria-hidden="true"
-            />
+            >
+              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                <!-- Base dashed ring -->
+                <circle
+                  cx="50" cy="50" r="48"
+                  stroke="var(--color-secondary)"
+                  stroke-width="0.4"
+                  stroke-dasharray="2 5"
+                  stroke-opacity="0.2"
+                />
+                <!-- Glowing arc segment (secondary color) -->
+                <circle
+                  cx="50" cy="50" r="48"
+                  stroke="var(--color-secondary)"
+                  stroke-width="1.2"
+                  stroke-dasharray="12 88"
+                  stroke-dashoffset="40"
+                  stroke-linecap="round"
+                  stroke-opacity="0.85"
+                  style="filter: drop-shadow(0 0 4px var(--color-secondary));"
+                />
+              </svg>
+            </div>
 
             <!-- Photo wrapper (Target for SVG lines) -->
             <div
@@ -566,23 +612,8 @@ onUnmounted(() => {
 
 <style scoped>
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  33% {
-    transform: translateY(-12px) rotate(1deg);
-  }
-  66% {
-    transform: translateY(-6px) rotate(-1deg);
-  }
-}
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
 }
 </style>

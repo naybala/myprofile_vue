@@ -382,7 +382,17 @@ html:not(.dark) .cursor {
   color: var(--color-text-muted);
 }
 .theme-toggle:hover {
-  border-color: rgba(0, 229, 255, 0.4);
-  color: #00E5FF;
-  background: rgba(0, 229, 255, 0.05);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+}
+
+/* ── Ring Rotation Keyframes (global — used by HeroSection inline styles) ── */
+@keyframes ring-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes ring-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
 }
