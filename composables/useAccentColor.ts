@@ -1,12 +1,12 @@
 // composables/useAccentColor.ts
-// Manages the portfolio accent/primary color with localStorage persistence
+// Manages the portfolio accent/primary color with single-color cohesive themes
 
 export interface AccentTheme {
   id: string
   name: string
   primary: string   // --color-primary
   secondary: string // --color-secondary
-  accent: string    // --color-accent (green pulse dots etc.)
+  accent: string    // --color-accent
   gridLine: string  // --grid-line
   codeColor: string // --code-color
   borderHover: string
@@ -17,8 +17,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'cyan',
     name: 'Cyber Cyan',
     primary: '#00E5FF',
-    secondary: '#6366F1',
-    accent: '#22C55E',
+    secondary: '#00B8D4',
+    accent: '#00E5FF',
     gridLine: 'rgba(0, 229, 255, 0.08)',
     codeColor: 'rgba(0, 229, 255, 0.12)',
     borderHover: 'rgba(0, 229, 255, 0.4)',
@@ -27,8 +27,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'violet',
     name: 'Deep Violet',
     primary: '#A78BFA',
-    secondary: '#EC4899',
-    accent: '#34D399',
+    secondary: '#8B5CF6',
+    accent: '#A78BFA',
     gridLine: 'rgba(167, 139, 250, 0.08)',
     codeColor: 'rgba(167, 139, 250, 0.12)',
     borderHover: 'rgba(167, 139, 250, 0.4)',
@@ -37,8 +37,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'rose',
     name: 'Neon Rose',
     primary: '#F43F5E',
-    secondary: '#FB923C',
-    accent: '#34D399',
+    secondary: '#E11D48',
+    accent: '#F43F5E',
     gridLine: 'rgba(244, 63, 94, 0.08)',
     codeColor: 'rgba(244, 63, 94, 0.12)',
     borderHover: 'rgba(244, 63, 94, 0.4)',
@@ -47,8 +47,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'emerald',
     name: 'Matrix Green',
     primary: '#10B981',
-    secondary: '#06B6D4',
-    accent: '#FBBF24',
+    secondary: '#059669',
+    accent: '#10B981',
     gridLine: 'rgba(16, 185, 129, 0.08)',
     codeColor: 'rgba(16, 185, 129, 0.12)',
     borderHover: 'rgba(16, 185, 129, 0.4)',
@@ -57,8 +57,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'amber',
     name: 'Solar Amber',
     primary: '#F59E0B',
-    secondary: '#EF4444',
-    accent: '#34D399',
+    secondary: '#D97706',
+    accent: '#F59E0B',
     gridLine: 'rgba(245, 158, 11, 0.08)',
     codeColor: 'rgba(245, 158, 11, 0.12)',
     borderHover: 'rgba(245, 158, 11, 0.4)',
@@ -67,8 +67,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'magenta',
     name: 'Magenta Storm',
     primary: '#E879F9',
-    secondary: '#7C3AED',
-    accent: '#34D399',
+    secondary: '#C084FC',
+    accent: '#E879F9',
     gridLine: 'rgba(232, 121, 249, 0.08)',
     codeColor: 'rgba(232, 121, 249, 0.12)',
     borderHover: 'rgba(232, 121, 249, 0.4)',
@@ -77,18 +77,18 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'orange',
     name: 'Blood Orange',
     primary: '#F97316',
-    secondary: '#DC2626',
-    accent: '#FACC15',
+    secondary: '#EA580C',
+    accent: '#F97316',
     gridLine: 'rgba(249, 115, 22, 0.08)',
     codeColor: 'rgba(249, 115, 22, 0.12)',
     borderHover: 'rgba(249, 115, 22, 0.4)',
   },
   {
     id: 'cobalt',
-    name: 'Cobalt Blueprint',
+    name: 'Cobalt Blue',
     primary: '#3B82F6',
-    secondary: '#8B5CF6',
-    accent: '#22D3EE',
+    secondary: '#2563EB',
+    accent: '#3B82F6',
     gridLine: 'rgba(59, 130, 246, 0.08)',
     codeColor: 'rgba(59, 130, 246, 0.12)',
     borderHover: 'rgba(59, 130, 246, 0.4)',
@@ -97,8 +97,8 @@ export const ACCENT_THEMES: AccentTheme[] = [
     id: 'lime',
     name: 'Toxic Lime',
     primary: '#A3E635',
-    secondary: '#14B8A6',
-    accent: '#FBBF24',
+    secondary: '#65A30D',
+    accent: '#A3E635',
     gridLine: 'rgba(163, 230, 53, 0.08)',
     codeColor: 'rgba(163, 230, 53, 0.12)',
     borderHover: 'rgba(163, 230, 53, 0.4)',

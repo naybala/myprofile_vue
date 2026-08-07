@@ -43,11 +43,11 @@
             :title="theme.name"
             @click="selectTheme(theme)"
           >
-            <!-- Gradient color dot -->
+            <!-- Solid single-color dot -->
             <span
               class="block w-9 h-9 rounded-full transition-all duration-300 flex items-center justify-center"
               :style="{
-                background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
+                background: theme.primary,
                 boxShadow: activeThemeId === theme.id ? `0 0 14px ${theme.primary}90` : 'none'
               }"
             >

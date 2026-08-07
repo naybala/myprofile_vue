@@ -4,14 +4,8 @@
     <AppLoader />
     <!-- Terminal Overlay -->
     <AppTerminal />
-    <!-- Custom Cursor -->
-    <AppCursor />
     <!-- Scroll Progress Bar -->
     <AppScrollProgress />
-    <!-- Code Background -->
-    <AppCodeBackground />
-    <!-- Noise overlay -->
-    <div class="noise-overlay" aria-hidden="true" />
     <!-- Navigation -->
     <TheNavbar />
     <!-- Main Content -->
