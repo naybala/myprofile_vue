@@ -3,7 +3,7 @@
     id="home"
     ref="heroRef"
     class="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 lg:pt-20 pb-16 lg:pb-0 transition-colors duration-400"
-    style="background-color: var(--color-bg); color: var(--color-text);"
+    style="background-color: var(--color-bg); color: var(--color-text)"
   >
     <!-- ── 1. BACKGROUND WATERMARK TEXT (Theme-aware, reduced font size) ── -->
     <div
@@ -12,7 +12,7 @@
     >
       <h1
         class="text-[8vw] sm:text-[7vw] lg:text-[5.5vw] xl:text-[5vw] font-black tracking-tighter uppercase leading-none font-sans transition-colors duration-400"
-        style="color: var(--color-text); opacity: 0.08;"
+        style="color: var(--color-text); opacity: 0.08"
       >
         NAY BA LA
       </h1>
@@ -26,12 +26,16 @@
       <!-- Geometric Triangle -->
       <div
         class="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-b-[28px]"
-        style="border-bottom-color: color-mix(in srgb, var(--color-text) 20%, transparent);"
+        style="
+          border-bottom-color: color-mix(
+            in srgb,
+            var(--color-text) 20%,
+            transparent
+          );
+        "
       />
       <!-- Primary Accent Circle Dot -->
-      <div
-        class="w-4 h-4 rounded-full bg-primary animate-pulse"
-      />
+      <div class="w-4 h-4 rounded-full bg-primary animate-pulse" />
     </div>
 
     <!-- ── 3. MAIN HERO CONTENT GRID ── -->
@@ -43,7 +47,9 @@
           class="lg:col-span-6 xl:col-span-7 flex flex-col items-center lg:items-start relative order-1"
         >
           <!-- Enlarged Portrait Container -->
-          <div class="relative w-full max-w-[400px] sm:max-w-[520px] lg:max-w-[600px] xl:max-w-[660px] mx-auto lg:mx-0">
+          <div
+            class="relative w-full max-w-[400px] sm:max-w-[520px] lg:max-w-[600px] xl:max-w-[660px] mx-auto lg:mx-0"
+          >
             <!-- Soft ambient backglow -->
             <div
               class="absolute inset-0 rounded-full bg-primary/15 blur-3xl -z-10"
@@ -88,7 +94,9 @@
             class="reveal-up inline-flex items-center justify-center lg:justify-start gap-3 text-primary text-xs sm:text-sm font-mono font-bold tracking-widest uppercase mb-4"
           >
             <span>Full Stack Web Developer</span>
-            <span class="w-10 sm:w-14 h-0.5 bg-primary rounded-full inline-block" />
+            <span
+              class="w-10 sm:w-14 h-0.5 bg-primary rounded-full inline-block"
+            />
           </div>
 
           <!-- Editorial Main Headline -->
@@ -105,7 +113,9 @@
             class="reveal-up text-sm sm:text-base leading-relaxed mb-6 max-w-lg mx-auto lg:mx-0"
             style="color: var(--color-text-muted)"
           >
-            Crafting high-performance web applications with Vue 3, Nuxt 3, TypeScript, and Laravel APIs with clean architectural standards.
+            Crafting high-performance web applications with Vue 3, Nuxt 3,
+            React, Next.js, Svelte, Laravel, NestJS, ExpressJS, and PHP with
+            clean and scalable architectural standards.
           </p>
 
           <!-- Quick Contact Metadata (Light & Dark mode compatible) -->
@@ -114,7 +124,7 @@
             style="color: var(--color-text-muted)"
           >
             <div>
-              <span class="text-primary font-bold mr-2">E:</span>
+              <span class="text-primary font-bold mr-2">Email : </span>
               <a
                 href="mailto:naybala.personal@gmail.com"
                 class="hover:text-primary transition-colors duration-200 font-medium"
@@ -124,8 +134,10 @@
               </a>
             </div>
             <div>
-              <span class="text-primary font-bold mr-2">L:</span>
-              <span style="color: var(--color-text)">Yangon, Myanmar • Available Worldwide</span>
+              <span class="text-primary font-bold mr-2">Location : </span>
+              <span style="color: var(--color-text)"
+                >Yangon, Myanmar • Available Worldwide</span
+              >
             </div>
           </div>
 
@@ -176,7 +188,9 @@
           </div>
 
           <!-- Mobile Social Links (Only visible on small screens) -->
-          <div class="lg:hidden flex items-center justify-center gap-6 mt-4 font-mono text-xs uppercase font-semibold">
+          <div
+            class="lg:hidden flex items-center justify-center gap-6 mt-4 font-mono text-xs uppercase font-semibold"
+          >
             <a
               v-for="social in socials"
               :key="`mob-${social.label}`"
@@ -195,42 +209,42 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from "vue";
 
-const heroRef = ref<HTMLElement | null>(null)
-const leftContentRef = ref<HTMLElement | null>(null)
-const rightContentRef = ref<HTMLElement | null>(null)
+const heroRef = ref<HTMLElement | null>(null);
+const leftContentRef = ref<HTMLElement | null>(null);
+const rightContentRef = ref<HTMLElement | null>(null);
 
 const scrollTo = (id: string) => {
-  const el = document.getElementById(id)
+  const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
+    el.scrollIntoView({ behavior: "smooth" });
   }
-}
+};
 
 const socials = [
   {
     label: "GitHub",
-    shortLabel: "GH",
+    shortLabel: "GitHub",
     href: "https://github.com/naybala",
   },
   {
     label: "LinkedIn",
-    shortLabel: "LI",
+    shortLabel: "LinkedIn",
     href: "https://www.linkedin.com/in/nay-ba-la-davion-02045529a/",
   },
   {
     label: "Email",
-    shortLabel: "EM",
+    shortLabel: "Email",
     href: "mailto:naybala.personal@gmail.com",
   },
-]
+];
 
 onMounted(async () => {
-  if (!import.meta.client) return
+  if (!import.meta.client) return;
 
-  const { gsap } = await import('gsap')
-  const elements = rightContentRef.value?.querySelectorAll('.reveal-up')
+  const { gsap } = await import("gsap");
+  const elements = rightContentRef.value?.querySelectorAll(".reveal-up");
   if (elements?.length) {
     gsap.fromTo(
       elements,
@@ -240,20 +254,19 @@ onMounted(async () => {
         y: 0,
         duration: 0.8,
         stagger: 0.1,
-        ease: 'power3.out',
+        ease: "power3.out",
         delay: 0.1,
-      }
-    )
+      },
+    );
   }
   if (leftContentRef.value) {
     gsap.fromTo(
       leftContentRef.value,
       { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2 }
-    )
+      { opacity: 1, y: 0, duration: 1, ease: "power3.out", delay: 0.2 },
+    );
   }
-})
+});
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>
