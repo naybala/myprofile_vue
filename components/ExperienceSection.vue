@@ -143,7 +143,7 @@ const experiences = [
     id: "senior-backend",
     title: "Full Stack Developer (Remote)",
     company: "BigSoft Technology — Phnom Penh, Cambodia",
-    period: "2025 – Present",
+    period: "2026 – Present",
     type: "current",
     description: [
       "Architect and develop scalable REST APIs using Laravel, NestJs and ExpressJs",

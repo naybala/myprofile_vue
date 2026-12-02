@@ -2,7 +2,7 @@
   <section
     id="home"
     ref="heroRef"
-    class="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28 lg:pt-20 pb-16 lg:pb-0 transition-colors duration-400"
+    class="relative min-h-screen flex flex-col justify-center overflow-x-clip pt-28 lg:pt-20 pb-16 lg:pb-0 transition-colors duration-400"
     style="background-color: var(--color-bg); color: var(--color-text)"
   >
     <!-- ── 1. BACKGROUND WATERMARK TEXT (Theme-aware, reduced font size) ── -->
@@ -41,34 +41,16 @@
     <!-- ── 3. MAIN HERO CONTENT GRID ── -->
     <div class="container relative z-10 my-auto">
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-        <!-- ── Left/Center: Portrait Cutout (Enlarged Photo) (7 cols) ── -->
+        <!-- ── Left/Center: Draggable Employee Badge Card ── -->
         <div
           ref="leftContentRef"
-          class="lg:col-span-6 xl:col-span-7 flex flex-col items-center lg:items-start relative order-1"
+          class="lg:col-span-6 xl:col-span-7 flex flex-col items-center relative z-20 order-1"
         >
-          <!-- Enlarged Portrait Container -->
-          <div
-            class="relative w-full max-w-[400px] sm:max-w-[520px] lg:max-w-[600px] xl:max-w-[660px] mx-auto lg:mx-0"
-          >
-            <!-- Soft ambient backglow -->
-            <div
-              class="absolute inset-0 rounded-full bg-primary/15 blur-3xl -z-10"
-              aria-hidden="true"
-            />
-
-            <!-- Portrait Photo Cutout -->
-            <img
-              src="/myProfile.png"
-              alt="Nay Ba La — Full Stack Web Developer"
-              class="w-full h-auto object-cover object-top drop-shadow-2xl relative z-10 filter brightness-[0.98] contrast-[1.02]"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </div>
+          <EmployeeCard />
 
           <!-- Bottom Left Social Links Bar -->
           <div
-            class="hidden lg:flex items-center gap-5 mt-6 z-20 font-mono text-xs tracking-wider"
+            class="hidden lg:flex items-center gap-5 mt-4 z-20 font-mono text-xs tracking-wider"
             style="color: var(--color-text-muted)"
           >
             <a

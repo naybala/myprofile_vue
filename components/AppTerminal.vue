@@ -131,9 +131,9 @@ const commands: Record<string, string> = {
   <span class="text-yellow-400">banner</span>     - Display the welcome banner
   <span class="text-yellow-400">clear</span>      - Clear the terminal output<br/>`,
 
-  about: `<br/><span class="text-primary">About Me:</span><br/>Hello, I'm Nay Ba La, a Full Stack Web Developer based in Yangon, Myanmar.<br/>I specialize in Laravel, Vue.js, Nuxt.js, and modern web technologies.<br/>`,
+  about: `<br/><span class="text-primary">About Me:</span><br/>Hello, I'm Nay Ba La, a Full Stack Web Developer based in Yangon, Myanmar.<br/>I specialize in Laravel, Vue.js, Nuxt.js , React.js , Next.js , Svelte.js and modern web technologies.<br/>`,
 
-  skills: `<br/><span class="text-primary">Core Skills:</span><br/>- Frontend: Vue.js, Nuxt.js, React.js, Tailwind CSS<br/>- Backend: Laravel, Node.js, NestJS, Express<br/>- Database: MySQL, PostgreSQL, MongoDB, Redis<br/>- Tools: Docker, Git, AWS<br/>`,
+  skills: `<br/><span class="text-primary">Core Skills:</span><br/>- Frontend: Vue.js, Nuxt.js, React.js, Next.js, Svelte.js, Tailwind CSS<br/>- Backend: Laravel, Node.js, NestJS, Express<br/>- Database: MySQL, PostgreSQL, MongoDB, Redis<br/>- Tools: Docker, Git, AWS , Vercel , Cloudflare<br/>`,
 
   contact: `<br/><span class="text-primary">Contact Info:</span><br/>Email: naybala.personal@gmail.com<br/>GitHub: github.com/naybala<br/>LinkedIn: linkedin.com/in/nay-ba-la-davion-02045529a<br/>`,
 };

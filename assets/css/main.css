@@ -327,13 +327,13 @@ html:not(.dark) .cursor {
   color: var(--color-text-muted);
 }
 .skill-tab:hover {
-  border-color: rgba(0, 229, 255, 0.4);
-  color: #00E5FF;
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  color: var(--color-primary);
 }
 .skill-tab.active {
-  background: #00E5FF;
+  background: var(--color-primary);
   color: #050816;
-  border-color: #00E5FF;
+  border-color: var(--color-primary);
 }
 
 /* ── Project Card ── */
