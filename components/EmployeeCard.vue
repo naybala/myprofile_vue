@@ -312,9 +312,15 @@ import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 const props = withDefaults(
   defineProps<{
     windOn?: boolean;
+    windDirX?: number;
+    windDirY?: number;
+    windPower?: number;
   }>(),
   {
     windOn: false,
+    windDirX: 1,
+    windDirY: 0,
+    windPower: 1,
   },
 );
 
@@ -368,7 +374,7 @@ const stepPhysics = () => {
   const windRate = props.windOn ? 0.045 : 0.03;
   windStrength += (targetWind - windStrength) * windRate;
   if (!props.windOn && windStrength < 0.005) windStrength = 0;
-  windTime += 0.018;
+  windTime += 0.014 + 0.009 * Math.min(2, windStrength * props.windPower);
 
   if (isDragging.value) {
     // Follow cursor closely with slight lag for natural weight
@@ -395,26 +401,28 @@ const stepPhysics = () => {
 
   // Static reduced-motion pose when not dragging
   if (prefersReducedMotion) {
-    const staticWindX = props.windOn ? 22 : 0;
-    const staticWindY = props.windOn ? -4 : 0;
-    posX.value = targetX + staticWindX;
-    posY.value = targetY + staticWindY;
-    rotateZ.value = props.windOn ? -7 : REST_ROTATE;
+    const p = props.windOn ? props.windPower : 0;
+    posX.value = targetX + 22 * p * props.windDirX;
+    posY.value = targetY + (-4 + 14 * props.windDirY) * p;
+    rotateZ.value = props.windOn ? REST_ROTATE - 5 * p * props.windDirX : REST_ROTATE;
     rotateX.value = 0;
-    rotateY.value = props.windOn ? 6 : 0;
+    rotateY.value = props.windOn ? 6 * p * props.windDirX : 0;
     rafId = null;
     return;
   }
 
-  // Organic wind gusts pushing rightward from the left fan
+  // Organic wind gusts pushing along the live fan-to-card direction
   const gust =
     0.72 +
     0.24 * Math.sin(windTime * 2.1) +
     0.13 * Math.sin(windTime * 3.7 + 1.1) +
     0.07 * Math.cos(windTime * 5.3);
 
-  const windOffsetX = 46 * windStrength * gust;
-  const windOffsetY = (-10 + 7.5 * Math.sin(windTime * 2.7 + 0.6)) * windStrength;
+  const activePower = windStrength * props.windPower;
+  const windOffsetX = 48 * activePower * props.windDirX * gust;
+  const windOffsetY =
+    (-6 + 26 * props.windDirY * gust + 7 * Math.sin(windTime * 2.7 + 0.6)) *
+    activePower;
   const effectiveTargetX = targetX + windOffsetX;
   const effectiveTargetY = targetY + windOffsetY;
 
@@ -431,14 +439,23 @@ const stepPhysics = () => {
   posY.value += velY;
 
   const windFlutterZ =
-    windStrength * (-9.5 * gust + 2.4 * Math.sin(windTime * 4.1));
+    activePower *
+    (-8.5 * props.windDirX * gust + 2.4 * Math.sin(windTime * 4.1));
   const desiredRot = clamp(
-    REST_ROTATE - posX.value * 0.1 + velX * 0.55 + windFlutterZ * 0.35,
-    -26,
-    26,
+    REST_ROTATE - posX.value * 0.1 + velX * 0.55 + windFlutterZ * 0.45,
+    -34,
+    34,
   );
-  const targetRotY = windStrength * (10 + 5.5 * Math.sin(windTime * 3.1));
-  const targetRotX = windStrength * (4 + 3 * Math.cos(windTime * 2.4));
+  const targetRotY = clamp(
+    activePower * props.windDirX * (10 + 5.5 * Math.sin(windTime * 3.1)),
+    -24,
+    24,
+  );
+  const targetRotX = clamp(
+    activePower * (-props.windDirY * 9 + 3.5 * Math.cos(windTime * 2.4)),
+    -18,
+    18,
+  );
 
   rotateZ.value += (desiredRot - rotateZ.value) * 0.2;
   rotateY.value += (targetRotY - rotateY.value) * 0.14;
@@ -472,7 +489,7 @@ const ensureLoop = () => {
 };
 
 watch(
-  () => props.windOn,
+  [() => props.windOn, () => props.windDirX, () => props.windDirY, () => props.windPower],
   () => {
     if (!import.meta.client) return;
     ensureLoop();
@@ -618,6 +635,18 @@ onUnmounted(() => {
   if (rafId !== null) cancelAnimationFrame(rafId);
   if (announceTimer) clearTimeout(announceTimer);
 });
+
+const getRestCenter = () => {
+  const el = stageRef.value;
+  if (!el) return null;
+  const rect = el.getBoundingClientRect();
+  return {
+    centerX: rect.left + rect.width / 2,
+    centerY: rect.top + rect.height * 0.52,
+  };
+};
+
+defineExpose({ getRestCenter });
 </script>
 
 <style scoped>

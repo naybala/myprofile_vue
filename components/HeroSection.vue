@@ -49,8 +49,23 @@
           <div
             class="w-full flex items-center justify-center gap-2 xs:gap-4 sm:gap-6 lg:gap-8"
           >
-            <AirFan v-model="isFanOn" class="shrink-0 z-10 mt-10 sm:mt-12" />
-            <EmployeeCard :wind-on="isFanOn" class="shrink-0 z-20" />
+            <AirFan
+              ref="fanCompRef"
+              v-model="isFanOn"
+              v-model:speed="fanSpeed"
+              :aim-x="aimOffset.x"
+              :aim-y="aimOffset.y"
+              class="shrink-0 mt-10 sm:mt-12"
+              @moved="updateWindFromFan"
+            />
+            <EmployeeCard
+              ref="cardCompRef"
+              :wind-on="isFanOn"
+              :wind-dir-x="windState.dirX"
+              :wind-dir-y="windState.dirY"
+              :wind-power="effectiveWindPower"
+              class="shrink-0 z-20"
+            />
           </div>
 
           <!-- Bottom Left Social Links Bar -->
@@ -196,12 +211,45 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 
 const heroRef = ref<HTMLElement | null>(null);
 const leftContentRef = ref<HTMLElement | null>(null);
 const rightContentRef = ref<HTMLElement | null>(null);
+const fanCompRef = ref<{ emitCenter: () => void } | null>(null);
+const cardCompRef = ref<{ getRestCenter: () => { centerX: number; centerY: number } | null } | null>(null);
 const isFanOn = ref(true);
+const fanSpeed = ref<1 | 2 | 3>(2);
+
+const SPEED_PRESSURE: Record<1 | 2 | 3, number> = {
+  1: 0.45,
+  2: 1.0,
+  3: 1.7,
+};
+
+const aimOffset = ref({ x: 220, y: 0 });
+const windState = ref({ dirX: 1, dirY: 0, power: 1 });
+const effectiveWindPower = computed(
+  () => windState.value.power * SPEED_PRESSURE[fanSpeed.value],
+);
+
+const updateWindFromFan = (fanCenter: { centerX: number; centerY: number }) => {
+  const cardCenter = cardCompRef.value?.getRestCenter();
+  if (!cardCenter) return;
+
+  const vx = cardCenter.centerX - fanCenter.centerX;
+  const vy = cardCenter.centerY - fanCenter.centerY;
+  const dist = Math.hypot(vx, vy);
+
+  aimOffset.value = { x: vx, y: vy };
+
+  const dirX = dist > 1 ? vx / dist : 1;
+  const dirY = dist > 1 ? vy / dist : 0;
+  // Gentle distance falloff: full breeze near card, softer when moved far away
+  const power = Math.max(0.28, Math.min(1.15, 1.15 - dist / 880));
+
+  windState.value = { dirX, dirY, power };
+};
 
 const scrollTo = (id: string) => {
   const el = document.getElementById(id);
@@ -230,6 +278,8 @@ const socials = [
 
 onMounted(async () => {
   if (!import.meta.client) return;
+
+  fanCompRef.value?.emitCenter();
 
   const { gsap } = await import("gsap");
   const elements = rightContentRef.value?.querySelectorAll(".reveal-up");
