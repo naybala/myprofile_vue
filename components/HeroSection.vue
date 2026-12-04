@@ -41,12 +41,17 @@
     <!-- ── 3. MAIN HERO CONTENT GRID ── -->
     <div class="container relative z-10 my-auto">
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-        <!-- ── Left/Center: Draggable Employee Badge Card ── -->
+        <!-- ── Left/Center: Air Fan + Draggable Employee Badge Card ── -->
         <div
           ref="leftContentRef"
           class="lg:col-span-6 xl:col-span-7 flex flex-col items-center relative z-20 order-1"
         >
-          <EmployeeCard />
+          <div
+            class="w-full flex items-center justify-center gap-2 xs:gap-4 sm:gap-6 lg:gap-8"
+          >
+            <AirFan v-model="isFanOn" class="shrink-0 z-10 mt-10 sm:mt-12" />
+            <EmployeeCard :wind-on="isFanOn" class="shrink-0 z-20" />
+          </div>
 
           <!-- Bottom Left Social Links Bar -->
           <div
@@ -196,6 +201,7 @@ import { ref, onMounted } from "vue";
 const heroRef = ref<HTMLElement | null>(null);
 const leftContentRef = ref<HTMLElement | null>(null);
 const rightContentRef = ref<HTMLElement | null>(null);
+const isFanOn = ref(true);
 
 const scrollTo = (id: string) => {
   const el = document.getElementById(id);

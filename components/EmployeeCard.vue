@@ -131,7 +131,7 @@
         role="button"
         tabindex="0"
         aria-label="Draggable employee ID card for Nay Ba La. Drag with pointer or press arrow keys to tilt and move, press R or Space to reset position."
-        class="employee-badge drag-handle group relative w-[280px] sm:w-[310px] rounded-[22px] bg-[#f8fafc] text-slate-900 shadow-2xl border border-slate-200/90 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+        class="employee-badge drag-handle group relative w-[232px] xs:w-[268px] sm:w-[304px] rounded-[22px] bg-[#f8fafc] text-slate-900 shadow-2xl border border-slate-200/90 overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
         :class="{ 'is-dragging': isDragging }"
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
@@ -174,7 +174,7 @@
           <!-- Heavy Editorial Role Title -->
           <div class="relative text-center mb-2">
             <p
-              class="text-[32px] sm:text-[36px] font-black tracking-tighter leading-none text-slate-900 uppercase select-none"
+              class="text-[26px] xs:text-[31px] sm:text-[36px] font-black tracking-tighter leading-none text-slate-900 uppercase select-none"
             >
               DEVELOPER
             </p>
@@ -184,7 +184,7 @@
           <div class="relative flex items-stretch gap-1.5">
             <!-- Technical Crosshair Photo Box -->
             <div
-              class="relative flex-1 h-[245px] sm:h-[268px] rounded-xl overflow-hidden border border-slate-300/90 bg-slate-100"
+              class="relative flex-1 h-[205px] xs:h-[235px] sm:h-[268px] rounded-xl overflow-hidden border border-slate-300/90 bg-slate-100"
             >
               <!-- Studio backdrop grid + theme radial glow -->
               <div
@@ -307,7 +307,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
+
+const props = withDefaults(
+  defineProps<{
+    windOn?: boolean;
+  }>(),
+  {
+    windOn: false,
+  },
+);
 
 const stageRef = ref<HTMLElement | null>(null);
 const cardWrapperRef = ref<HTMLElement | null>(null);
@@ -335,6 +344,8 @@ let targetY = 0;
 let velX = 0;
 let velY = 0;
 let prevX = 0;
+let windStrength = 0;
+let windTime = 0;
 let rafId: number | null = null;
 let prefersReducedMotion = false;
 let announceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -350,8 +361,15 @@ const announce = (msg: string) => {
   }, 1000);
 };
 
-// Damped spring animation loop for smooth pendulum swing & snap-back
+// Damped spring animation loop for smooth pendulum swing, wind float & snap-back
 const stepPhysics = () => {
+  // Ramp wind strength smoothly to match fan spin-up / coast-down
+  const targetWind = props.windOn ? 1 : 0;
+  const windRate = props.windOn ? 0.045 : 0.03;
+  windStrength += (targetWind - windStrength) * windRate;
+  if (!props.windOn && windStrength < 0.005) windStrength = 0;
+  windTime += 0.018;
+
   if (isDragging.value) {
     // Follow cursor closely with slight lag for natural weight
     const lerp = prefersReducedMotion ? 1 : 0.38;
@@ -375,22 +393,36 @@ const stepPhysics = () => {
     return;
   }
 
-  // Spring back to resting state (0, 0) after release
+  // Static reduced-motion pose when not dragging
   if (prefersReducedMotion) {
-    posX.value = 0;
-    posY.value = 0;
-    rotateZ.value = REST_ROTATE;
+    const staticWindX = props.windOn ? 22 : 0;
+    const staticWindY = props.windOn ? -4 : 0;
+    posX.value = targetX + staticWindX;
+    posY.value = targetY + staticWindY;
+    rotateZ.value = props.windOn ? -7 : REST_ROTATE;
     rotateX.value = 0;
-    rotateY.value = 0;
+    rotateY.value = props.windOn ? 6 : 0;
     rafId = null;
     return;
   }
 
-  const stiffness = 0.11;
-  const damping = 0.78;
+  // Organic wind gusts pushing rightward from the left fan
+  const gust =
+    0.72 +
+    0.24 * Math.sin(windTime * 2.1) +
+    0.13 * Math.sin(windTime * 3.7 + 1.1) +
+    0.07 * Math.cos(windTime * 5.3);
 
-  const forceX = (targetX - posX.value) * stiffness;
-  const forceY = (targetY - posY.value) * stiffness;
+  const windOffsetX = 46 * windStrength * gust;
+  const windOffsetY = (-10 + 7.5 * Math.sin(windTime * 2.7 + 0.6)) * windStrength;
+  const effectiveTargetX = targetX + windOffsetX;
+  const effectiveTargetY = targetY + windOffsetY;
+
+  const stiffness = 0.095;
+  const damping = 0.8;
+
+  const forceX = (effectiveTargetX - posX.value) * stiffness;
+  const forceY = (effectiveTargetY - posY.value) * stiffness;
 
   velX = (velX + forceX) * damping;
   velY = (velY + forceY) * damping;
@@ -398,14 +430,25 @@ const stepPhysics = () => {
   posX.value += velX;
   posY.value += velY;
 
-  const desiredRot = clamp(REST_ROTATE - posX.value * 0.12 + velX * 0.55, -24, 24);
-  rotateZ.value += (desiredRot - rotateZ.value) * 0.22;
-  rotateY.value += (0 - rotateY.value) * 0.18;
-  rotateX.value += (0 - rotateX.value) * 0.18;
+  const windFlutterZ =
+    windStrength * (-9.5 * gust + 2.4 * Math.sin(windTime * 4.1));
+  const desiredRot = clamp(
+    REST_ROTATE - posX.value * 0.1 + velX * 0.55 + windFlutterZ * 0.35,
+    -26,
+    26,
+  );
+  const targetRotY = windStrength * (10 + 5.5 * Math.sin(windTime * 3.1));
+  const targetRotX = windStrength * (4 + 3 * Math.cos(windTime * 2.4));
+
+  rotateZ.value += (desiredRot - rotateZ.value) * 0.2;
+  rotateY.value += (targetRotY - rotateY.value) * 0.14;
+  rotateX.value += (targetRotX - rotateX.value) * 0.14;
 
   const settled =
-    Math.abs(targetX - posX.value) < 0.2 &&
-    Math.abs(targetY - posY.value) < 0.2 &&
+    !props.windOn &&
+    windStrength === 0 &&
+    Math.abs(effectiveTargetX - posX.value) < 0.2 &&
+    Math.abs(effectiveTargetY - posY.value) < 0.2 &&
     Math.abs(velX) < 0.15 &&
     Math.abs(velY) < 0.15 &&
     Math.abs(rotateZ.value - REST_ROTATE) < 0.15;
@@ -427,6 +470,14 @@ const ensureLoop = () => {
     rafId = requestAnimationFrame(stepPhysics);
   }
 };
+
+watch(
+  () => props.windOn,
+  () => {
+    if (!import.meta.client) return;
+    ensureLoop();
+  },
+);
 
 const onPointerDown = (e: PointerEvent) => {
   if (e.button !== 0) return;
@@ -558,6 +609,9 @@ const sheenStyle = computed(() => {
 onMounted(() => {
   if (!import.meta.client) return;
   prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (props.windOn) {
+    ensureLoop();
+  }
 });
 
 onUnmounted(() => {
