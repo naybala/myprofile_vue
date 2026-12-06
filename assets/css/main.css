@@ -81,13 +81,9 @@ html.dark {
   }
 }
 
-/* ── Global Scroll Lock ── */
-html.scroll-locked,
-html.scroll-locked body {
+/* ── Global Scroll Lock (keep document height intact so scroll position is preserved) ── */
+html.scroll-locked {
   overflow: hidden !important;
-  height: 100% !important;
-  width: 100%;
-  position: relative;
 }
 
 /* ── Components ── */
