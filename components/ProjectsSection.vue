@@ -6,8 +6,6 @@
     aria-roledescription="carousel"
     aria-label="Featured projects showcase"
     class="relative w-full min-h-[100svh] overflow-hidden flex flex-col justify-between bg-[#050816] select-none"
-    @mouseenter="isHoverPaused = true"
-    @mouseleave="isHoverPaused = false"
   >
     <!-- Top Timed Progress Indicator -->
     <div
@@ -63,7 +61,7 @@
           <span class="glow-line" />
           <span
             class="w-2 h-2 rounded-full"
-            :class="isAutoPlaying && !isHoverPaused ? 'animate-pulse' : ''"
+            :class="isAutoPlaying ? 'animate-pulse' : ''"
             style="background: var(--color-primary)"
           />
           <span>Featured Work</span>
@@ -505,7 +503,6 @@ const statusMessage = ref("");
 // Timed auto-play state
 const AUTOPLAY_MS = 5500;
 const isAutoPlaying = ref(true);
-const isHoverPaused = ref(false);
 const timerProgress = ref(0);
 
 let lastTickTime = 0;
@@ -646,7 +643,6 @@ const prevProject = () => {
 
 const shouldRunTimer = () =>
   isAutoPlaying.value &&
-  !isHoverPaused.value &&
   !selectedProject.value &&
   !prefersReducedMotion;
 
@@ -730,12 +726,6 @@ onMounted(async () => {
         scrollTrigger: { trigger: stageRef.value, start: "top 82%" },
       },
     );
-  }
-});
-
-watch(isHoverPaused, (paused) => {
-  if (!paused && import.meta.client) {
-    ensureTimer();
   }
 });
 

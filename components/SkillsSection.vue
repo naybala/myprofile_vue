@@ -287,8 +287,6 @@ const marqueeRows = computed(() => {
     animation: marquee-scroll-right var(--marquee-duration, 34s) linear infinite;
   }
 
-  .marquee-row:hover .marquee-track,
-  .marquee-row:focus-within .marquee-track,
   .marquee-viewport.is-paused .marquee-track {
     animation-play-state: paused;
   }
